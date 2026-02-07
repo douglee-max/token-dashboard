@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Token Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-cube"></i> TokenDash
+            </div>
+            <nav>
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </button>
+                <button class="nav-item" data-tab="chat">
+                    <i class="fa-solid fa-comment-dots"></i> Chat
+                </button>
+                <button class="nav-item" data-tab="settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </button>
+            </nav>
+            <div class="usage-summary-mini">
+                <h3>Today's Total</h3>
+                <div class="mini-stat">
+                    <span>Tokens</span>
+                    <span id="mini-total-tokens">0</span>
+                </div>
+                <div class="mini-stat">
+                    <span>Cost (Est)</span>
+                    <span id="mini-total-cost">$0.00</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-profile">
+                    <div class="avatar">JD</div>
+                </div>
+            </header>
+
+            <div id="dashboard-view" class="view active">
+                <div class="stats-grid">
+                    <div class="stat-card gemini">
+                        <div class="card-header">
+                            <i class="fa-brands fa-google"></i> Gemini
+                        </div>
+                        <div class="card-body">
+                            <div class="stat-row">
+                                <span>Input Tokens</span>
+                                <span id="gemini-input">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Output Tokens</span>
+                                <span id="gemini-output">0</span>
+                            </div>
+                            <div class="stat-row total">
+                                <span>Total</span>
+                                <span id="gemini-total">0</span>
+                            </div>
+                            <div class="stat-row requests">
+                                <span>Requests</span>
+                                <span id="gemini-requests">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card openai">
+                        <div class="card-header">
+                            <i class="fa-solid fa-bolt"></i> OpenAI
+                        </div>
+                        <div class="card-body">
+                            <div class="stat-row">
+                                <span>Input Tokens</span>
+                                <span id="openai-input">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Output Tokens</span>
+                                <span id="openai-output">0</span>
+                            </div>
+                            <div class="stat-row total">
+                                <span>Total</span>
+                                <span id="openai-total">0</span>
+                            </div>
+                            <div class="stat-row requests">
+                                <span>Requests</span>
+                                <span id="openai-requests">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card claude">
+                        <div class="card-header">
+                            <i class="fa-solid fa-brain"></i> Claude
+                        </div>
+                        <div class="card-body">
+                            <div class="stat-row">
+                                <span>Input Tokens</span>
+                                <span id="claude-input">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Output Tokens</span>
+                                <span id="claude-output">0</span>
+                            </div>
+                            <div class="stat-row total">
+                                <span>Total</span>
+                                <span id="claude-total">0</span>
+                            </div>
+                            <div class="stat-row requests">
+                                <span>Requests</span>
+                                <span id="claude-requests">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-container">
+                    <!-- Placeholder for charts if we add them later -->
+                    <div class="chart-box">
+                        <h3>Usage Distribution</h3>
+                        <div class="chart-placeholder">
+                            <p>Visual breakdown of today's usage across providers.</p>
+                            <!-- We can use CSS to make simple bar charts here -->
+                            <div class="simple-bar-chart" id="usage-chart">
+                                <!-- Bars injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chat-view" class="view">
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <h3>Model Selection</h3>
+                        <select id="chat-provider">
+                            <option value="gemini">Gemini</option>
+                            <option value="openai">OpenAI</option>
+                            <option value="claude">Claude</option>
+                        </select>
+                        <select id="chat-model">
+                            <!-- Populated by JS based on provider -->
+                        </select>
+                    </div>
+                    <div class="chat-area">
+                        <div class="messages" id="chat-messages">
+                            <div class="message system">
+                                <div class="message-content">Select a model and start chatting. Token usage will be tracked automatically.</div>
+                            </div>
+                        </div>
+                        <div class="input-area">
+                            <textarea id="chat-input" placeholder="Type your message here..."></textarea>
+                            <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                        <div class="last-usage" id="last-usage-display">
+                            Usage: 0 tokens
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings-view" class="view">
+                <div class="settings-card">
+                    <h2>API Configuration</h2>
+                    <p>Enter your API keys to enable the dashboard and chat features. Keys are stored locally in your browser.</p>
+                    
+                    <div class="form-group">
+                        <label for="gemini-key">Gemini API Key</label>
+                        <input type="password" id="gemini-key" placeholder="Enter Gemini API Key">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="openai-key">OpenAI API Key</label>
+                        <input type="password" id="openai-key" placeholder="Enter OpenAI API Key">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="claude-key">Claude API Key</label>
+                        <input type="password" id="claude-key" placeholder="Enter Claude API Key">
+                    </div>
+
+                    <button id="save-settings" class="primary-btn">Save Settings</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
